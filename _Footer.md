@@ -1,5 +1,3 @@
----
-
 Within this wiki lays perils of **insane sysadmins** and **tomo-heads**!
 
 USE AT OWN RISK!
