@@ -29,15 +29,15 @@ For more option, take a look at the readme.
 
 ### what you'll need
 
-- A GitHub account
-- A Travis CI account
+- [A GitHub account](https://github.com/join)
+- [Signup with your GitHub account on Travis CI](https://travis-ci.com/signin)
 - [A DigitalOcean personal access token](https://www.digitalocean.com/docs/api/create-personal-access-token/)
 
 ### backup repo
 
 To start with we need to create a repository that will contain the configuration for your backups.
 
-The easiest way would be to fork our own [backup repo](https://github.com/tomochain/backups).
+The easiest way would be to fork tomochain's [backup repo](https://github.com/tomochain/backups) which already contain all the files to make it work with travis.
 Simply click on the "Fork" button on the top left. 
 
 Once done, edit the file "goutte.toml" in your repo.
@@ -51,3 +51,7 @@ names = [
   'my-masternode-chaindata-volume-name',
 ]
 ```
+
+## Run the backup with travis
+
+Go on the [repositories management page](https://travis-ci.org/account/repositories) of Travis. Click "Sync account"
