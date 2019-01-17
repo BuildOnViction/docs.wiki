@@ -39,3 +39,15 @@ To start with we need to create a repository that will contain the configuration
 
 The easiest way would be to fork our own [backup repo](https://github.com/tomochain/backups).
 Simply click on the "Fork" button on the top left. 
+
+Once done, edit the file "goutte.toml" in your repo.
+
+Change the retention to your desire and change the volume list to your volume name. For example:
+```toml
+retention = 2
+
+[volumes]
+names = [
+  'my-masternode-chaindata-volume-name',
+]
+```
