@@ -1,6 +1,6 @@
-The following are step by step instructions that can be used for two major use-cases:
-* Fixing nodes that are _stuck_ at epoch checkpoints; evidenced by a node that stays on a block and doesn't progress
-* Jumpstarting a newly setup masternode; avoid waiting a week for synchronization
+The following commands are step by step instructions for Tomo masternode operators that can be used for two major use-cases:
+1. **Fixing nodes that are stuck**; evidenced by a node that stays on a block and doesn't progress
+2. **Jumpstarting a newly setup masternode**; avoid waiting a week for synchronization
 
 Basically, you download a compressed version of the last-known "good" chaindata. This comes from Tomochain Ptd on a weekly basis. You remove the nodes old data and update it with the newly downloaded data. Finally you restart the sync-process from this known-good checkpoint.
 
