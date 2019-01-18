@@ -1,8 +1,8 @@
 The following are step by step instructions that can be used for two major use-cases:
-* Jumpstarting a newly setup masternode; avoid waiting a week for synchronization
 * Fixing nodes that are _stuck_ at epoch checkpoints; evidenced by a node that stays on a block and doesn't progress
+* Jumpstarting a newly setup masternode; avoid waiting a week for synchronization
 
-Basically, we download a compressed version of the last-known "good" chaindata. This comes from Tomochain Ptd on a weekly basis. We remove the nodes old data and update it with the newly downloaded data and restart the sync-process from this known-good checkpoint.
+Basically, you download a compressed version of the last-known "good" chaindata. This comes from Tomochain Ptd on a weekly basis. You remove the nodes old data and update it with the newly downloaded data. Finally you restart the sync-process from this known-good checkpoint.
 
 ```shell
 # Download our chaindata archive (make sure you have enough disk space available)
