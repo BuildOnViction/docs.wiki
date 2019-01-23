@@ -6,7 +6,7 @@
 
     sudo du -hs /var/lib/docker/volumes/[your-node-name]_chaindata/_data/data/tomo/chaindata
 
-Make sure you replace "[your_node]" with the correct name for your masternode. For example, if your node name is tomo-fomo-01, then the full path would look like this: /var/lib/docker/volumes/tomo-fomo-01_chaindata/_data/data/tomo/chaindata
+Make sure you replace "[your-node-name]" with the correct name for your masternode. For example, if your node name is tomo-fomo-1, then the full path would look like this: /var/lib/docker/volumes/tomo-fomo-1_chaindata/_data/data/tomo/chaindata
 
 **Show Public IP Address:**
 
