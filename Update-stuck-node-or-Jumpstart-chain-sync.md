@@ -4,6 +4,8 @@ The following commands are step by step instructions for Tomo masternode operato
 
 Basically, you download a compressed version of the last-known "good" chaindata. This comes from Tomochain Ptd on a weekly basis. You remove the nodes old data and update it with the newly downloaded data. Finally you restart the sync-process from this known-good checkpoint.
 
+Note: Assure that you have enough disk space for both the tar file AND its uncompressed contents. Double the space or more.
+
 ```shell
 # Login as user that has access to tmn
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
