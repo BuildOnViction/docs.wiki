@@ -14,7 +14,7 @@ wget https://chaindata.sgp1.cdn.digitaloceanspaces.com/2019-02-11.tar -P /tmp
 # Stop your node
 tmn stop
 
-# Remove your nodes old data
+# Remove your node old data
 node_name=$(tmn inspect |head -n1 | awk '{print $2}') #get tomochains node name
 sudo rm -rf /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/chaindata
 
