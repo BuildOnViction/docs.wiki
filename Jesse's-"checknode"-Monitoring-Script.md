@@ -7,14 +7,13 @@ First we need to install and setup SSMTP, which allows you to use your Gmail acc
 By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the following SSMTP installation:
 
 1. Install "ssmtp" and "jq", a JSON parser needed for the script:
-
 ```bash
     sudo apt install ssmtp jq
 ```
 2. Edit the ssmtp.conf to include your gmail account details:
-
+```bash
     sudo nano /etc/ssmtp/ssmtp.conf
-
+```
 3. Make sure only the following lines are present in the file, change "user" and "password" to match your gmail account:
 
     root=user@gmail.com
