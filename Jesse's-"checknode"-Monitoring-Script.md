@@ -8,7 +8,7 @@ By default, Ubuntu does not have an MTA installed, so if you never set one up, p
 
 _Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server in the /etc/hosts and /etc/hostname files. You may need to log off and back on for the hostname settings to be reflected in your environment._
 
-1. Install "ssmtp" and "jq", a JSON parser needed for the script:
+1. Install "ssmtp" and "jq", a JSON parser needed for the "checknode" script:
 ```bash
 sudo apt install ssmtp jq
 ```
