@@ -8,43 +8,89 @@ By default, Ubuntu does not have an MTA installed, so if you never set one up, p
 
 1. Install "ssmtp" and "jq", a JSON parser needed for the script:
 ```bash
-    sudo apt install ssmtp jq
+sudo apt install ssmtp jq
 ```
 2. Edit the ssmtp.conf to include your gmail account details:
 ```bash
-    sudo nano /etc/ssmtp/ssmtp.conf
+sudo nano /etc/ssmtp/ssmtp.conf
 ```
 3. Make sure only the following lines are present in the file, change "user" and "password" to match your gmail account:
-
-    root=user@gmail.com
-    mailhub=smtp.gmail.com:587
-    AuthUser=user@gmail.com
-    AuthPass=password
-    UseSTARTTLS=YES
-
+```bash
+root=user@gmail.com
+mailhub=smtp.gmail.com:587
+AuthUser=user@gmail.com
+AuthPass=password
+UseSTARTTLS=YES
+```
 4. Test that you can send mail from the command line (change "user" to match):
-
-    echo "test" | ssmtp user@gmail.com
-
+```bash
+echo "test" | ssmtp user@gmail.com
+```
 You should receive an email with no subject and "test" as the body. If, instead, you get an error like below, you will need to configure some things in your gmail settings to allow scripts to authenticate with your gmail account:
-
-    ssmtp: Authorization failed (535 5.7.8  https://support.google.com/mail/?p=BadCredentials p47sm4360595eda.31 - gsmtp)
-
+```bash
+ssmtp: Authorization failed (535 5.7.8  https://support.google.com/mail/?p=BadCredentials p47sm4360595eda.31 - gsmtp)
+```
 You can use the link provided in the error and follow the instructions. Each time you make a change in your gmail settings, try sending a message using the above command to see if the change you made worked. I had to do a few things in my Gmail settings before this worked. I can't pinpoint the exact step that worked, as I didn't test after each change.
 
 Once you have SSMTP working correctly, we can get started on the "checknode" script and cronjob setup.
 
 The very first thing you need to do is figure out the correct email address to use in order to text your phone number. Most, if not all, cellphone carriers have this ability. Here is a list of some common US carriers:
-
-    https://20somethingfinance.com/how-to-send-text-messages-sms-via-email-for-free
-
+```
+https://20somethingfinance.com/how-to-send-text-messages-sms-via-email-for-free
+```
 For me, I use my phone number @vtest.com, example: 1234567890@vtext.com.
 
 Once you have the correct email for your phone number and carrier, continue to the next section.
 
 1) Let's create the "checkblock" script:
-
-    nano checkblock
-
+```bash
+nano checkblock
+```
 Paste the following block of text and modify the line 
+```bash
+#!/bin/bash
 
+# This is your node address
+nodeAddress="0xc1f716d95de19bae6bf244756dce48da9a20271f"
+# Your phone number in email form
+phone="1234567890@vtext.com"
+# Delay in seconds between block checks. Recommended 60 or higher
+delay=60
+
+###################################################
+##### DO NOT CHANGE ANYTHING BEYOND THIS LINE #####
+###################################################
+
+# Grab and Parse API data for node
+apiResults=$(curl -s "https://master.tomochain.com/api/candidates/$nodeAddress")
+nodeName=$(echo $apiResults | jq -r ".name")
+nodeStatus=$(echo $apiResults | jq -r ".status")
+isMasternode=$(echo $apiResults | jq -r ".isMasternode")
+capacityNumber=$(echo $apiResults | jq -r ".capacityNumber")
+
+# First thing to check: is the node Slashed or Proposed?
+if [ "$isMasternode" != "true" ]
+then
+        echo "ALERT: ${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber"
+        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber" | ssmtp $phone
+        exit 1
+fi
+
+# If the node status is OK, we need to make sure it's not stuck:
+# grab current local block
+first=$(docker exec $(docker ps -q -f "name=tomochain") tomo attach /tomochain/data/tomo.ipc --exec "eth.blockNumber")
+# wait for the alloted delay set above
+sleep $delay
+# then grab the second block
+second=$(docker exec $(docker ps -q -f "name=tomochain") tomo attach /tomochain/data/tomo.ipc --exec "eth.blockNumber")
+# and compare the two to make sure they are not the same, if they are, send a text message alert
+if [ "$first" -eq "$second" ]
+then
+        echo "ALERT: ${nodeName//[^[:ascii:]]/} is stuck on block $second"
+        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is stuck on block $second" | ssmtp $phone
+        exit 1
+fi
+
+echo "${nodeName//[^[:ascii:]]/} is online and running as a Masternode."
+exit 0
+```
