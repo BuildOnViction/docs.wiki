@@ -24,7 +24,7 @@ AuthUser=user@gmail.com
 AuthPass=password
 UseSTARTTLS=YES
 ```
-4. Test that you can send mail from the command line (change "user" to match):
+4. Test that you can send mail from the command line (change "user" to match your address):
 ```bash
 echo "test" | ssmtp user@gmail.com
 ```
