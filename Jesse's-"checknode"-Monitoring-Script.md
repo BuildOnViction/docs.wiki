@@ -78,7 +78,7 @@ capacityNumber=$(echo $apiResults | jq -r ".capacityNumber")
 # First thing to check: is the node Slashed or Proposed?
 if [ "$isMasternode" != "true" ]
 then
-        echo "ALERT: ${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber"
+#        echo "ALERT: ${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber"
         printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber" | ssmtp $phone
         exit 1
 fi
@@ -93,11 +93,11 @@ second=$(docker exec $(docker ps -q -f "name=tomochain") tomo attach /tomochain/
 # and compare the two to make sure they are not the same, if they are, send a text message alert
 if [ "$first" -eq "$second" ]
 then
-        echo "ALERT: ${nodeName//[^[:ascii:]]/} is stuck on block $second"
+#        echo "ALERT: ${nodeName//[^[:ascii:]]/} is stuck on block $second"
         printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is stuck on block $second" | ssmtp $phone
         exit 1
 fi
 
-echo "${nodeName//[^[:ascii:]]/} is online and running as a Masternode."
+#echo "${nodeName//[^[:ascii:]]/} is online and running as a Masternode."
 exit 0
 ```
