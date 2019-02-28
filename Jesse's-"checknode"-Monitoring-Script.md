@@ -1,5 +1,7 @@
 *Required binary packages: jq, ssmtp
 
+_NOTE: this guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file._
+
 # Instructions to get the "checknode" script working:
 
 First we need to install and setup SSMTP, which allows you to use your Gmail account to send email from the Linux command line. This also eliminates the need to have a full MTA (Message Transfer Agent) installed on the server. If you already have an MTA installed, you will want to use that instead of SSMTP.
