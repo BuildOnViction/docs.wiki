@@ -6,15 +6,15 @@ First we need to install and setup SSMTP, which allows you to use your Gmail acc
 
 By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the following SSMTP installation:
 
-1) Install "ssmtp" and "jq", a JSON parser needed for the script:
+1. Install "ssmtp" and "jq", a JSON parser needed for the script:
 
     sudo apt install ssmtp jq
 
-2) Edit the ssmtp.conf to include your gmail account details:
+2. Edit the ssmtp.conf to include your gmail account details:
 
     sudo nano /etc/ssmtp/ssmtp.conf
 
-3) Make sure only the following lines are present in the file, change "user" and "password" to match your gmail account:
+3. Make sure only the following lines are present in the file, change "user" and "password" to match your gmail account:
 
     root=user@gmail.com
     mailhub=smtp.gmail.com:587
@@ -22,7 +22,7 @@ By default, Ubuntu does not have an MTA installed, so if you never set one up, p
     AuthPass=password
     UseSTARTTLS=YES
 
-4) Test that you can send mail from the command line (change "user" to match):
+4. Test that you can send mail from the command line (change "user" to match):
 
     echo "test" | ssmtp user@gmail.com
 
