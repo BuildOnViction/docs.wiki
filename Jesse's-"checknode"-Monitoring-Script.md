@@ -8,8 +8,9 @@ By default, Ubuntu does not have an MTA installed, so if you never set one up, p
 
 1. Install "ssmtp" and "jq", a JSON parser needed for the script:
 
+```bash
     sudo apt install ssmtp jq
-
+```
 2. Edit the ssmtp.conf to include your gmail account details:
 
     sudo nano /etc/ssmtp/ssmtp.conf
