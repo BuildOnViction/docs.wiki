@@ -4,7 +4,7 @@
 
 First we need to install and setup SSMTP, which allows you to use your Gmail account to send email from the Linux command line. This also eliminates the need to have a full MTA (Message Transfer Agent) installed on the server. If you already have an MTA installed, you will want to use that instead of SSMTP.
 
-By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the following SSMTP installation:
+By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the SSMTP installation:
 
 _Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server in the /etc/hosts file._
 
