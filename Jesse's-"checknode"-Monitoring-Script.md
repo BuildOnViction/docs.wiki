@@ -6,7 +6,7 @@ First we need to install and setup SSMTP, which allows you to use your Gmail acc
 
 By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the SSMTP installation here:
 
-_Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server in the /etc/hosts file._
+_Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server in the /etc/hosts and /etc/hostname files._
 
 1. Install "ssmtp" and "jq", a JSON parser needed for the script:
 ```bash
