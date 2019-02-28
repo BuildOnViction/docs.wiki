@@ -12,17 +12,17 @@ proceed with the following SSMTP installation:
 
 1) Install "ssmtp" and "jq", a JSON parser needed for the script:
 
-	sudo apt install ssmtp jq
+    sudo apt install ssmtp jq
 
 2) Edit the ssmtp.conf to include your gmail account details:
 
-	sudo nano /etc/ssmtp/ssmtp.conf
+    sudo nano /etc/ssmtp/ssmtp.conf
 
 3) Make sure only the following lines are present in the file,
    Change "user" and "password" to match your gmail account:
 
-	root=user@gmail.com
-	mailhub=smtp.gmail.com:587
+    root=user@gmail.com
+mailhub=smtp.gmail.com:587
 	AuthUser=user@gmail.com
 	AuthPass=password
 	UseSTARTTLS=YES
