@@ -1,6 +1,7 @@
 _TOMO tip address: 0x19274dD87c3f824f004184E59AcB148b11D0B244_
 
-**checknode v1.1: updated March 1st 2019: added error handling in case TOMO Master is down**
+**checknode v1.1**
+_v1.1 March 1st 2019 - added error handling in case TOMO Master is down_
 
 Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
 
