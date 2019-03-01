@@ -1,8 +1,7 @@
+# Instructions to get the "checknode" script working
 *Required binary packages: jq, ssmtp
 
-_NOTE: this guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file on your server._
-
-# Instructions to get the "checknode" script working:
+_Note: This guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file on your server._
 
 _Make sure you are logged in with your masternode user; the one you installed "tmn" with._
 
