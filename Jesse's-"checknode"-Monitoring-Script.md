@@ -1,8 +1,10 @@
 *Required binary packages: jq, ssmtp
 
-_NOTE: this guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file._
+_NOTE: this guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file on your server._
 
 # Instructions to get the "checknode" script working:
+
+_Make sure you are logged in with your masternode user; the one you installed "tmn" with._
 
 First we need to install and setup SSMTP, which allows you to use your Gmail account to send email from the Linux command line. This also eliminates the need to have a full MTA (Message Transfer Agent) installed on the server. If you already have an MTA installed, you will want to use that instead of SSMTP.
 
@@ -49,11 +51,11 @@ For me, I use my phone number @vtest.com, example: 1234567890@vtext.com.
 
 Once you have the correct email for your phone number and carrier, continue to the next section.
 
-1) Let's create the "checkblock" script:
+1. Let's create the "checkblock" script:
 ```bash
 nano checkblock
 ```
-Paste the following block of text and modify the line 
+Paste the following block of text and modify the first two variables for your node address and carrier's email
 ```bash
 #!/bin/bash
 
@@ -98,3 +100,16 @@ fi
 
 exit 0
 ```
+2. Make the script executable
+```bash
+chmod +x checknode
+```
+3. Create a cronjob that runs the checknode script every 5 minutes
+```bash
+crontab -e
+```
+A text editor will load your crontab file. Paste the following on a new line then save and exit:
+```bash
+*/5 * * * * /home/tomo/bin/checknode
+```
+NOTE: you will need to know the full path where you created the checknode script. This will need to be 
