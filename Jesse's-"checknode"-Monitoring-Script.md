@@ -2,7 +2,7 @@ _TOMO tip address: 0x19274dD87c3f824f004184E59AcB148b11D0B244_
 
 Synopsis: Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
 
-# Instructions to get the "checknode" script working
+# Instructions to get the "checknode" v1.0 script working
 *Required binary packages: jq, ssmtp
 
 _Note: This guide assumes you do not have 2FA enabled on the Gmail account that you will use. You may want to create a new Gmail account just for this script, as you will be entering your password in plaintext into a configuration file on your server._
