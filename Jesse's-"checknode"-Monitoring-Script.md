@@ -66,9 +66,9 @@ Paste the following block of text and modify the first two variables for your no
 ```bash
 #!/bin/bash
 
-# This is your node address
+# This is your node address, update this:
 nodeAddress="0xc1f716d95de19bae6bf244756dce48da9a20271f"
-# Your phone number in email form
+# Your phone number in email form, update this:
 phone="3462729023@vtext.com"
 # Delay in seconds between block checks. Recommended 60 or higher
 delay=60
@@ -77,7 +77,7 @@ delay=60
 ##### DO NOT CHANGE ANYTHING BEYOND THIS LINE #####
 ###################################################
 
-# Grab API data for node
+# Grab API data for node from TOMO Master
 apiResults=$(curl -s "https://master.tomochain.com/api/candidates/$nodeAddress")
 
 # Make sure there are no issues connecting to TOMO Master
