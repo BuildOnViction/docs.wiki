@@ -110,6 +110,6 @@ crontab -e
 ```
 A text editor will load your crontab file. Paste the following on a new line then save and exit:
 ```bash
-*/5 * * * * /home/tomo/bin/checknode
+*/5 * * * * /home/tomo/checknode
 ```
-NOTE: you will need to know the full path where you created the checknode script. This will need to be 
+_Note: You will need to know the full path where you created the checknode script. If you followed this guide entirely, this will be in the home directory of your masternode user. Since my masternode user is "tomo" my script is in /home/tomo._
