@@ -1,6 +1,8 @@
 _TOMO tip address: 0x19274dD87c3f824f004184E59AcB148b11D0B244_
 
-**checknode v1.0**: Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
+**checknode v1.0**
+
+Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
 
 # Instructions to get the "checknode" script working
 *Required binary packages: jq, ssmtp
