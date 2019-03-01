@@ -50,9 +50,9 @@ For me, I use my phone number @vtest.com, example: 1234567890@vtext.com. _Note: 
 
 Once you have the correct email for your phone number and carrier, continue to the next section.
 
-1. Let's create the "checkblock" script:
+1. Let's create the "checknode" script:
 ```bash
-nano checkblock
+nano checknode
 ```
 Paste the following block of text and modify the first two variables for your node address and carrier's email
 ```bash
