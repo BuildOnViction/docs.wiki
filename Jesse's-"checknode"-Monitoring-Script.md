@@ -1,6 +1,6 @@
 _TOMO tip address: 0x19274dD87c3f824f004184E59AcB148b11D0B244_
 
-**checknode v1.0**
+**checknode v1.1: updated March 1st 2019: added error handling in case TOMO Master is down**
 
 Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
 
@@ -64,10 +64,10 @@ Paste the following block of text and modify the first two variables for your no
 ```bash
 #!/bin/bash
 
-# This is your node address, update this:
+# This is your node address
 nodeAddress="0xc1f716d95de19bae6bf244756dce48da9a20271f"
-# Your phone number in email form, update this:
-phone="1234567890@vtext.com"
+# Your phone number in email form
+phone="3462729023@vtext.com"
 # Delay in seconds between block checks. Recommended 60 or higher
 delay=60
 
@@ -75,8 +75,18 @@ delay=60
 ##### DO NOT CHANGE ANYTHING BEYOND THIS LINE #####
 ###################################################
 
-# Grab and Parse API data for node
+# Grab API data for node
 apiResults=$(curl -s "https://master.tomochain.com/api/candidates/$nodeAddress")
+
+# Make sure there are no issues connecting to TOMO Master
+exitCode=$?
+if [ $exitCode != 0 ]
+then
+        printf "Subject: ALERT\n\nCannot connect to TOMO Master, it may be down or the team is doing maintenance."
+        exit $exitCode
+fi
+
+# Now start parsing TOMO Master results
 nodeName=$(echo $apiResults | jq -r ".name")
 nodeStatus=$(echo $apiResults | jq -r ".status")
 isMasternode=$(echo $apiResults | jq -r ".isMasternode")
@@ -85,7 +95,7 @@ capacityNumber=$(echo $apiResults | jq -r ".capacityNumber")
 # First thing to check: is the node Slashed or Proposed?
 if [ "$isMasternode" != "true" ]
 then
-        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber" | /usr/sbin/ssmtp $phone
+        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is $nodeStatus | Capacity: $capacityNumber" | ssmtp $phone
         exit 1
 fi
 
@@ -99,7 +109,7 @@ second=$(docker exec $(docker ps -q -f "name=tomochain") tomo attach /tomochain/
 # and compare the two to make sure they are not the same, if they are, send a text message alert
 if [ "$first" -eq "$second" ]
 then
-        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is stuck on block $second" | /usr/sbin/ssmtp $phone
+        printf "Subject: ALERT\n\n${nodeName//[^[:ascii:]]/} is stuck on block $second" | ssmtp $phone
         exit 1
 fi
 
