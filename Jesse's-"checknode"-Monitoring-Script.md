@@ -46,7 +46,7 @@ The very first thing you need to do is figure out the correct email address to u
 ```
 https://20somethingfinance.com/how-to-send-text-messages-sms-via-email-for-free
 ```
-For me, I use my phone number @vtest.com, example: 1234567890@vtext.com.
+For me, I use my phone number @vtest.com, example: 1234567890@vtext.com. _Note: you don't have to use SMS for this, you can enter any email address in the script to get email only alerts._
 
 Once you have the correct email for your phone number and carrier, continue to the next section.
 
