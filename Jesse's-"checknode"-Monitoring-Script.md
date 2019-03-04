@@ -71,7 +71,7 @@ nodeAddress="0xc1f716d95de19bae6bf244756dce48da9a20271f"
 # Your phone number in email form, update this:
 phone="3462729023@vtext.com"
 # Delay in seconds between block checks. Recommended 60 or higher
-delay=60
+delay=80
 
 ###################################################
 ##### DO NOT CHANGE ANYTHING BEYOND THIS LINE #####
