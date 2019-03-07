@@ -2,7 +2,7 @@ Create-tomochain-masternode is a cli wizard that generates a working docker-comp
 
 You can found its full documentation [here](https://docs.tomochain.com/masternode/create-tomochain-masternode).
 
-Most of the current masternode owners use our older tool tmn who has proved to not be flexible to maintain.
+Most of the current masternode owners use our older tool tmn who has proved to be not flexible to maintain.
 
 This guide will help you make the transition without losing your node data.
 
