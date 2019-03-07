@@ -1,4 +1,4 @@
-Create-tomochain-masternode is a cli wizard that generates a working docker-compose configuration to run a TomoChain masternode candidate.
+Create-tomochain-masternode is a cli wizard that generates a working docker-compose configuration based on your inputs to run a TomoChain masternode candidate.
 
 You can found its full documentation [here](https://docs.tomochain.com/masternode/create-tomochain-masternode).
 
