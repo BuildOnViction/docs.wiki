@@ -3,6 +3,7 @@ _TOMO tip address: 0x19274dD87c3f824f004184E59AcB148b11D0B244_
 **Version 1.2: March 8th 2019**
 
 _Update v1.1 - Mar 1st 2019: added error handling in case TOMO Master is down_
+
 _Update v1.2 - Mar 8th 2019: updated path to ssmtp to include full /usr/sbin path_
 
 Email or SMS alerts about the status of the node. If the node's status changes from "masternode" to proposed or slashed or if the current block hasn't updated in over 60 seconds, this script will email/SMS you an alert.
