@@ -13,6 +13,7 @@ _Note: This guide assumes you do not have 2FA enabled on the Gmail account that 
 
 _Make sure you are logged in with your masternode user; the one you installed "tmn" with._
 
+## Install and Setup SSMTP
 First we need to install and setup SSMTP, which allows you to use your Gmail account to send email from the Linux command line. This also eliminates the need to have a full MTA (Message Transfer Agent) installed on the server. If you already have an MTA installed, you will want to use that instead of SSMTP.
 
 By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the SSMTP installation here:
@@ -48,6 +49,7 @@ ssmtp: Authorization failed (535 5.7.8  https://support.google.com/mail/?p=BadCr
 ```
 You can use the link provided in the error and follow the instructions. Each time you make a change in your gmail settings, try sending a message using the above command to see if the change you made worked. I had to do a few things in my Gmail settings before this worked. I can't pinpoint the exact step that worked, as I didn't test after each change.
 
+## Get Checknode script working
 Once you have SSMTP working correctly, we can get started on the "checknode" script and cronjob setup.
 
 The very first thing you need to do is figure out the correct email address to use in order to text your phone number. Most, if not all, cellphone carriers have this ability. Here is a list of some common US carriers:
