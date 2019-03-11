@@ -9,7 +9,7 @@ Note: Assure that you have enough disk space for both the tar file AND its uncom
 ```shell
 # Login as user that has access to tmn
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
-wget https://chaindata.sgp1.cdn.digitaloceanspaces.com/2019-02-23.tar -P /tmp
+wget https://chaindata.sgp1.cdn.digitaloceanspaces.com/2019-03-11.tar -P /tmp
 
 # Stop your node
 tmn stop
@@ -20,12 +20,12 @@ sudo rm -rf /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/chain
 
 # Extract the data
 cd /tmp
-sudo tar xvC /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/ -f 2019-02-23.tar
+sudo tar xvC /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/ -f 2019-03-11.tar
 
 # Start your node back
 tmn start
 
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
-rm /tmp/2019-02-23.tar
+rm /tmp/2019-03-11.tar
 ```
