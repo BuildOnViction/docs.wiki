@@ -42,6 +42,20 @@ We answer using the same data as we did with tmn but we need to pay attention to
 
 Once finished, we should not start it yet as we would have two nodes running at the same time with the same account.
 
+## Starting the new node
+
+We just move into the configuration folder we created with create-tomochain-masternode and start docker-compose with the configuration that has been generated earlier.
+
+Don't forget to stop the tmn's container first.
+
+```
+tmn stop
+cd hanoi
+docker-compose up -d
+```
+
+Check that your node is correctly working/catching up on [stats](https://stats.tomochain.com).
+
 ## Cleaning tmn
 
 We saw that the only part we're reusing is the volume.
@@ -50,19 +64,13 @@ Let's delete all the rest.
 The usual way to remove a node would be to run `tmn remove` but it would also remove the volume.
 That's why we will do it manually.
 
-To start with, we need to stop the tmn node.
-
-```
-tmn stop
-```
-
-Then we remove tmn configuration.
+We can start by removing tmn configuration.
 
 ```
 rm -rf $HOME/.config/tmn
 ```
 
-We remove tmn docker container.
+Then remove the tmn docker container.
 
 ```
 docker rm hanoi_tomochain
@@ -75,14 +83,3 @@ docker network rm hanoi_tmn
 ```
 
 We can check by running `docker ps` that there is no `hanoi_tomochain` running anymore.
-
-## Starting the new node
-
-We just move into the configuration folder we created with create-tomochain-masternode and start docker-compose with the configuration that has been generated earlier.
-
-```
-cd hanoi
-docker-compose up -d
-```
-
-Check that your node is correctly working/catching up on [stats](https://stats.tomochain.com).
