@@ -65,7 +65,6 @@ rm -rf $HOME/.config/tmn
 We remove tmn docker container.
 
 ```
-docker stop hanoi_tomochain
 docker rm hanoi_tomochain
 ```
 
