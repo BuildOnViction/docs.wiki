@@ -41,7 +41,7 @@ We answer using the same data as we did with tmn but we need to pay attention to
 - Docker volume: `hanoi_chaindata`, to indicate which existing docker volume is the one who was used by tmn an contains the chaindata.
 
 Once finished, we need to change the configuration to tell docker-compose that the volume already exists.
-This will be done automatically once [this issue is closed](https://github.com/tomochain/create-tomochain-masternode/issues/9).
+This will be done automatically once [this issue](https://github.com/tomochain/create-tomochain-masternode/issues/9)  is closed.
 
 ```bash
 cd hanoi
