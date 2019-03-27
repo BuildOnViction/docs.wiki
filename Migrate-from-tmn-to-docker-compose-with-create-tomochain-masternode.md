@@ -97,4 +97,5 @@ And finally remove the docker network used by tmn.
 docker network rm hanoi_tmn
 ```
 
-We can check by running `docker ps` that there is no `hanoi_tomochain` running anymore.
+We should be done here. 
+`tmn` configuration was erased and the new node is running with the existing chaindata.
