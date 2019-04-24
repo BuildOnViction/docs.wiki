@@ -9,23 +9,32 @@ Note: Assure that you have enough disk space for both the tar file AND its uncom
 ```shell
 # Login as user that has access to tmn
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
-wget https://chaindata.sgp1.cdn.digitaloceanspaces.com/2019-03-11.tar -P /tmp
+wget https://chaindata.sgp1.cdn.digitaloceanspaces.com/20190424.tar -P /tmp
 
-# Stop your node
+# Stop your node (for tmn users)
 tmn stop
+# or in the node folder (for docker-compose users)
+docker-compose stop
+
+# Find the name of your volume
+docker volume ls
 
 # Remove your node old data
-node_name=$(tmn inspect | head -n1 | awk '{print $2}')  #get tomochain container name
-sudo rm -rf /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/chaindata
+sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/chaindata
+
+# Find the name of your volume
+docker volume ls
 
 # Extract the data
 cd /tmp
-sudo tar xvC /var/lib/docker/volumes/${node_name}_chaindata/_data/data/tomo/ -f 2019-03-11.tar
+sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190424.tar
 
-# Start your node back
+# Start your node back(for tmn users)
 tmn start
+# or in the node folder (for docker-compose users)
+docker-compose start
 
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
-rm /tmp/2019-03-11.tar
+rm /tmp/20190424.tar
 ```
