@@ -39,24 +39,7 @@ We answer using the same data as we did with tmn but we need to pay attention to
 
 - Storage: `docker volume`, so we can use a docker volume as storage source for our chaindata.
 - Docker volume: `hanoi_chaindata`, to indicate which existing docker volume is the one who was used by tmn an contains the chaindata.
-
-Once finished, we need to change the configuration to tell docker-compose that the volume already exists.
-This will be done automatically once [this issue](https://github.com/tomochain/create-tomochain-masternode/issues/9)  is closed.
-
-```bash
-cd hanoi
-# use vim or nano here, depending on which one you're the most comfortable with
-vim docker-compose.yml
-```
-
-Add `external: true` after the declaration of the volume like so:
-
-```yml
-[...]
-volumes:
-  hanoi_chaindata:
-    external: true
-```
+- Already exists: `yes`, to indicate that the docker volume was already created by tmn.
 
 ## Starting the new node
 
