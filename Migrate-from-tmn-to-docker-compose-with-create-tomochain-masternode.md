@@ -1,6 +1,6 @@
-Create-tomochain-masternode is a cli wizard that generates a working docker-compose configuration based on your inputs to run a TomoChain masternode candidate.
+Create-tomochain-masternode is a CLI wizard (Command-Line Interface) that generates a working docker-compose configuration based on your inputs to run a TomoChain masternode candidate.
 
-You can found its full documentation [here](https://docs.tomochain.com/masternode/create-tomochain-masternode).
+You can find its full documentation [here](https://docs.tomochain.com/masternode/create-tomochain-masternode).
 
 Most of the current masternode owners use our older tool tmn who has proved to be not flexible to maintain.
 
