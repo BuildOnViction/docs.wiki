@@ -9,7 +9,7 @@ Note: Assure that you have enough disk space for both the tar file AND its uncom
 ```shell
 # Login as user that has access to tmn
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
-wget https://chaindata.tomochain.com/20190424.tar -P /tmp
+wget https://chaindata.tomochain.com/20190617.tar -P /tmp
 
 # Stop your node (for tmn users)
 tmn stop
@@ -36,5 +36,5 @@ docker-compose start
 
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
-rm /tmp/20190424.tar
+rm /tmp/20190617.tar
 ```
