@@ -27,7 +27,7 @@ docker volume ls
 
 # Extract the data
 cd /tmp
-sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190424.tar
+sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190617.tar
 
 # Start your node back(for tmn users)
 tmn start
