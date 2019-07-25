@@ -19,15 +19,17 @@ docker-compose stop
 # Find the name of your volume
 docker volume ls
 
-# Remove your node old data
+# Remove your nodes old data (for tmn users)
 sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/chaindata
+# OR (for docker-compose users)
+sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/chaindata
 
-# Find the name of your volume
-docker volume ls
-
-# Extract the data
+# Extract the data (for tmn users)
 cd /tmp
 sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190617.tar
+# OR (for docker-compose users)
+cd /tmp
+sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/ -f 20190617.tar
 
 # Start your node back(for tmn users)
 tmn start
