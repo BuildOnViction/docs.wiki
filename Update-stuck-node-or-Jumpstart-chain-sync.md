@@ -31,6 +31,12 @@ sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 201
 cd /tmp
 sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/ -f 20190813.tar
 
+#####
+# Tip: extract the data in background
+# In case you can not wait for the extraction finish, you can run it in the background
+nohup tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190813.tar &
+#####
+
 # Start your node back(for tmn users)
 tmn start
 # or in the node folder (for docker-compose users)
