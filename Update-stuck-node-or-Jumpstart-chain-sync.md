@@ -16,8 +16,8 @@ tmn stop
 # OR in the node folder (for docker-compose users)
 docker-compose stop
 
-# Store the name of your volume (no response will show when command is run)
-VOLUME_NAME=$(docker volume ls -q)
+# Store the name of your volume
+VOLUME_NAME=$(docker volume ls -q); echo $VOLUME_NAME
 
 # Remove your nodes old data (for tmn users)
 sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/chaindata
