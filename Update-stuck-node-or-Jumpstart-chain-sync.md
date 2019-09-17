@@ -7,7 +7,7 @@ Basically, you download a compressed version of the last-known "good" chaindata.
 Note: Assure that you have enough disk space for both the tar file AND its uncompressed contents. Double the space or more.
 
 ```shell
-# Login as user that has access to tmn
+# Login as user that has access to tmn or docker-compose
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
 TAR_FILE="20190813.tar"
 wget https://chaindata.tomochain.com/$TAR_FILE -P /tmp
