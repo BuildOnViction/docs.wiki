@@ -9,32 +9,31 @@ Note: Assure that you have enough disk space for both the tar file AND its uncom
 ```shell
 # Login as user that has access to tmn
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
-wget https://chaindata.tomochain.com/20190813.tar -P /tmp
+TAR_FILE="20190813.tar"
+wget https://chaindata.tomochain.com/$TAR_FILE -P /tmp
 
 # Stop your node (for tmn users)
 tmn stop
 # or in the node folder (for docker-compose users)
 docker-compose stop
 
-# Find the name of your volume
-docker volume ls
+# Store the name of your volume (no response will show when command is run)
+VOLUME_NAME=$(docker volume ls -q)
 
 # Remove your nodes old data (for tmn users)
-sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/chaindata
+sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/chaindata
 # OR (for docker-compose users)
-sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/chaindata
+sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
-cd /tmp
-sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190813.tar
+sudo tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f /tmp/$TAR_FILE
 # OR (for docker-compose users)
-cd /tmp
-sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/ -f 20190813.tar
+sudo tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/ -f /tmp/$TAR_FILE
 
 #####
 # Tip: extract the data in background
 # In case you can not wait for the extraction finish, you can run it in the background
-nohup tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190813.tar &
+nohup tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f $TAR_FILE &
 #####
 
 # Start your node back(for tmn users)
@@ -44,5 +43,5 @@ docker-compose start
 
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
-rm /tmp/20190813.tar
+rm /tmp/$TAR_FILE
 ```
