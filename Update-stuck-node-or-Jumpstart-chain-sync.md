@@ -9,7 +9,8 @@ Note: Assure that you have enough disk space for both the tar file AND its uncom
 ```shell
 # Login as user that has access to tmn or docker-compose
 # Download Tomo's chaindata archive (make sure you have enough disk space available)
-TAR_FILE="20190813.tar"; wget https://chaindata.tomochain.com/$TAR_FILE -P /tmp
+TAR_FILE="20190813.tar"
+wget https://chaindata.tomochain.com/$TAR_FILE -P /tmp
 
 # Stop your node (for tmn users)
 tmn stop
@@ -25,14 +26,18 @@ sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/chaindata
 sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
-sudo tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f /tmp/$TAR_FILE
+sudo pv /tmp/$TAR_FILE | sudo tar x -C /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/
 # OR (for docker-compose users)
-sudo tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/ -f /tmp/$TAR_FILE
+sudo pv /tmp/$TAR_FILE | sudo tar x -C /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/
 
 #####
 # Tip: extract the data in background
-# In case you can not wait for the extraction finish, you can run it in the background
-nohup tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f $TAR_FILE &
+# In case you can not wait for the extraction to finish, you can run it in the background
+nohup tar xC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f $TAR_FILE &
+# Alternatively, if you want to run it in the background AND see its status, use 'screen'
+screen
+sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
+exit #if done; screen -r #if disconnected from shell (gets back to background shell still operating)
 #####
 
 # Start your node back (for tmn users)
