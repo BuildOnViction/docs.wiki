@@ -26,10 +26,10 @@ sudo rm -rf /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
 cd /tmp
-sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190617.tar
+sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/data/tomo/ -f 20190813.tar
 # OR (for docker-compose users)
 cd /tmp
-sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/ -f 20190617.tar
+sudo tar xvC /var/lib/docker/volumes/NAME_OF_YOUR_VOLUME/_data/tomo/ -f 20190813.tar
 
 # Start your node back(for tmn users)
 tmn start
@@ -38,5 +38,5 @@ docker-compose start
 
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
-rm /tmp/20190617.tar
+rm /tmp/20190813.tar
 ```
