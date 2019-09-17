@@ -36,9 +36,9 @@ sudo tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/ -f /tmp/$TAR_FILE
 nohup tar xvC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f $TAR_FILE &
 #####
 
-# Start your node back(for tmn users)
+# Start your node back (for tmn users)
 tmn start
-# or in the node folder (for docker-compose users)
+# OR in the node folder (for docker-compose users)
 docker-compose start
 
 # If you're really running out of space, remove the tar file
