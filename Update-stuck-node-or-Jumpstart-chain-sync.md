@@ -14,7 +14,7 @@ wget https://chaindata.tomochain.com/$TAR_FILE -P /tmp
 
 # Stop your node (for tmn users)
 tmn stop
-# or in the node folder (for docker-compose users)
+# OR in the node folder (for docker-compose users)
 docker-compose stop
 
 # Store the name of your volume (no response will show when command is run)
