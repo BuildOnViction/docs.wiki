@@ -22,20 +22,10 @@ sudo rm -rf /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/chain
 sudo rm -rf /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
+# See below "Tip", if you can not wait for the extraction to finish
 sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/
 # OR (for docker-compose users)
 sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
-
-    #####
-    # Tip: extract the data in background
-    # In case you can not wait for the extraction to finish, you can run it in the background
-    nohup tar xC /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/ -f 20190813.tar &
-    # Alternatively, if you want to run it in the background AND see its status, use 'screen'
-    screen
-    sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
-    exit #if done
-    screen -r #if disconnected from shell (gets back to background shell still operating)
-    #####
 
 # Start your node back (for tmn users)
 tmn start
@@ -45,4 +35,18 @@ docker-compose start
 # If you're really running out of space, remove the tar file
 # keeping it might be a good idea if you get stuck further before a new snapshot is released
 rm /tmp/20190813.tar
+```
+
+
+## Tip: Extract the data in background
+```
+    # In case you can not wait for the extraction to finish, you can run it in the background
+    nohup tar xC /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/ -f 20190813.tar &
+
+    # Alternatively, use 'screen'
+    # Run it in the background AND see its status AND avoid interruption from terminal closing
+    screen
+    sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
+    exit #if done
+    screen -r #if disconnected from shell (gets back to background shell still operating)
 ```
