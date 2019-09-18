@@ -16,23 +16,20 @@ tmn stop
 # OR in the node folder (for docker-compose users)
 docker-compose stop
 
-# Store the name of your volume
-VOLUME_NAME=$(docker volume ls -q); echo $VOLUME_NAME
-
 # Remove your nodes old data (for tmn users)
-sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/chaindata
+sudo rm -rf /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/chaindata
 # OR (for docker-compose users)
-sudo rm -rf /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/chaindata
+sudo rm -rf /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
-sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/
+sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/
 # OR (for docker-compose users)
-sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$VOLUME_NAME/_data/tomo/
+sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
 
     #####
     # Tip: extract the data in background
     # In case you can not wait for the extraction to finish, you can run it in the background
-    nohup tar xC /var/lib/docker/volumes/$VOLUME_NAME/_data/data/tomo/ -f 20190813.tar &
+    nohup tar xC /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/ -f 20190813.tar &
     # Alternatively, if you want to run it in the background AND see its status, use 'screen'
     screen
     sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
