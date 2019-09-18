@@ -50,3 +50,9 @@ rm /tmp/20190813.tar
     exit #if done
     screen -r #if disconnected from shell (gets back to background shell still operating)
 ```
+
+## Troubleshoot 'pv' command not found
+```
+    # Install pv utility on Ubuntu
+    sudo apt install pv
+```
