@@ -23,6 +23,7 @@ sudo rm -rf /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/chaindata
 
 # Extract the data (for tmn users)
 # See below "Tip", if you can not wait for the extraction to finish
+# See below "Troubleshoot", if you have issues running the command
 sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/data/tomo/
 # OR (for docker-compose users)
 sudo pv /tmp/20190813.tar | sudo tar x -C /var/lib/docker/volumes/$(docker volume ls -q)/_data/tomo/
