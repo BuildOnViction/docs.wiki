@@ -18,7 +18,7 @@ First we need to install and setup SSMTP, which allows you to use your Gmail acc
 
 By default, Ubuntu does not have an MTA installed, so if you never set one up, proceed with the SSMTP installation here:
 
-_Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server. You can use the following guide:_
+_Note: If you never set the server's hostname, SSMTP will fail to install, so make sure you've set a hostname for your server. You can use the following guide:_ 
 ```
 https://linuxize.com/post/how-to-change-hostname-on-ubuntu-18-04/
 ```
